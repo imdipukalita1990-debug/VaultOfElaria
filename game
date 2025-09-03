@@ -1,0 +1,141 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class MainMenu : MonoBehaviour
+{
+    // Called when Play button is pressed
+    public void PlayGame()
+    {
+        SceneManager.LoadScene("Level1");
+    }
+
+    // Called when Exit button is pressed
+    public void ExitGame()
+    {
+        Debug.Log("Exit pressed - quitting game");
+        Application.Quit();
+    }
+}
+using UnityEngine;
+
+public class PuzzleManager : MonoBehaviour
+{
+    public GameObject door;            // Assign door cube
+    public GameObject tutorialPopup;   // Assign UI Panel for tutorial
+    public RingRotator[] rings;        // Array of 3 rings
+
+    private bool puzzleSolved = false;
+
+    void Start()
+    {
+        if (tutorialPopup != null)
+            tutorialPopup.SetActive(true);
+    }
+
+    void Update()
+    {
+        // Temporary solve with Space key (for testing)
+        if (!puzzleSolved && Input.GetKeyDown(KeyCode.Space))
+        {
+            CheckSolution();
+        }
+    }
+
+    public void CheckSolution()
+    {
+        // Check if all rings aligned (within tolerance)
+        foreach (var ring in rings)
+        {
+            if (!ring.IsAligned())
+            {
+                Debug.Log("Not aligned yet!");
+                return;
+            }
+        }
+
+        // Puzzle solved
+        puzzleSolved = true;
+        Debug.Log("Puzzle Solved!");
+        OpenDoor();
+
+        if (tutorialPopup != null)
+            tutorialPopup.SetActive(false);
+    }
+
+    void OpenDoor()
+    {
+        if (door != null)
+        {
+            door.SetActive(false); // Simple: make door disappear
+        }
+    }
+}
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class MainMenu : MonoBehaviour
+{
+    public void PlayGame()
+    {
+        SceneManager.LoadScene("Level1");
+    }
+
+    public void ExitGame()
+    {
+        Application.Quit();
+    }
+}
+PlayerSettings:
+  companyName: DipuGames
+  productName: VaultOfElaria
+  defaultScreenOrientation: 4
+  AndroidBundleVersionCode: 1
+  applicationIdentifier:
+    Android: com.dipugames.vaultofelaria
+  defaultScreenOrientation: 1
+  defaultCursorLocked: 0
+  defaultCursorVisible: 1
+  m_DefaultScreenWidth: 1920
+  m_DefaultScreenHeight: 1080
+  activeScene: Assets/Scenes/MainMenu.unity
+using UnityEditor;
+using UnityEngine;
+
+public class BuildAPK
+{
+    [MenuItem("Build/Build Android APK")]
+    public static void BuildGame()
+    {
+        string[] scenes = {
+            "Assets/Scenes/MainMenu.unity",
+            "Assets/Scenes/Level1.unity",
+            "Assets/Scenes/EndScreen.unity"
+        };
+
+        string path = "Builds/Android/VaultOfElaria.apk";
+
+        BuildPipeline.BuildPlayer(
+            scenes,
+            path,
+            BuildTarget.Android,
+            BuildOptions.None
+git init
+git add .
+git commit -m "VaultOfElaria - initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/VaultOfElaria.git
+git push -u origin main
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uilds/
+[Bb]uild/
+[Ll]ogs/
+UserSettings/
+*.apk
+
+        );
+
+        Debug.Log("✅ APK build finished: " + path);
+    }
+}
